@@ -15,7 +15,7 @@ app.UseCommandFactory(factory);
 
 app.Run(args)
 ```
-### Service collection extension
+### Dependency injection extension
 ```
 var app = new DICommandLineApplication();
 ....
