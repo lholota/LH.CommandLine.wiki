@@ -15,8 +15,10 @@ app.UseCommandFactory(factory);
 
 app.Run(args)
 ```
-### Options definition
-
-### Command definition
-
-### Command factoring
+### Service collection extension
+```
+var app = new DICommandLineApplication();
+....
+app.ServiceCollection.AddSingleton<IInterface, Implementation>();
+app.Run(args)
+```
