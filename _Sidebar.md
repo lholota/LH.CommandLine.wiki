@@ -1,5 +1,5 @@
-## How to
+### How to
 * Creating a command line application
-## Commands
-## Options
-## Interacting with User
+### Commands
+### Options
+### Interacting with User
