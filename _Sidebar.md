@@ -1,8 +1,11 @@
-### How to
-* [Home](https://github.com/adriantanasa/github-wiki-sidebar/wiki/Home)
-### [Commands](https://github.com/lholota/LH.CommandLine/wiki/Commands)<br/>
-* [Without Options](https://github.com/lholota/LH.CommandLine/wiki/Commands)<br/>
-* [With Options](https://github.com/lholota/LH.CommandLine/wiki/Commands)<br/>
-* [Async Commands](https://github.com/lholota/LH.CommandLine/wiki/Commands)<br/>
-### Options
-### Interacting with User
+ <ul class="m-0 p-0 list-style-none" data-filterable-for="wiki-pages-filter" data-filterable-type="substring">
+        <li class="Box-row">
+          <strong><a class="d-block" href="/lholota/LH.CommandLine/wiki">Home</a></strong>
+        </li>
+        <li class="Box-row">
+          <strong><a class="d-block" href="/lholota/LH.CommandLine/wiki/Option-1---Central-definition">Option 1   Central definition</a></strong>
+        </li>
+        <li class="Box-row">
+          <strong><a class="d-block" href="/lholota/LH.CommandLine/wiki/Option-2---Attributes">Option 2   Attributes</a></strong>
+        </li>
+    </ul>
