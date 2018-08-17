@@ -1,5 +1,5 @@
 ### Getting started
-- Create a new application
+- [Create a new application](some-page)
 - Adding commands
 - Adding command groups
 - Defining options
