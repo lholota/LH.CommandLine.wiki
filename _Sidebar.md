@@ -1,5 +1,5 @@
 ### Getting started
-- [Create a new application](some-page)
+- [Create a new application](https://github.com/lholota/LH.CommandLine/wiki/Getting-started)
 - Adding commands
 - Adding command groups
 - Defining options
