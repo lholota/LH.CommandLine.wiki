@@ -4,8 +4,12 @@
 
 ## Simple app
 
-## Adding command groups
+## Adding Command Groups
 
-## Adding command options
+## Adding Command Options
 
-## Adding help
+## Adding Help
+
+## Adding Dependency Injection
+
+## Adding Powershell Support
