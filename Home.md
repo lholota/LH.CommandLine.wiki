@@ -1,6 +1,8 @@
 # What can it do?
 
-# Quickstart
+# Installation
+
+# Quickstarts
 
 ## Simple app
 
@@ -11,5 +13,3 @@
 ## Adding Help
 
 ## Adding Dependency Injection
-
-## Adding Powershell Support
