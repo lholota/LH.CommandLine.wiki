@@ -87,6 +87,17 @@ public class MyArgs
 This will validate that the value was supplied in the command line arguments and that it matches the regular expression. The benefit is that you don't have to worry about the validation in your logic. If the options validation fails, your command is never executed. The application will display the help for the command and return a [non-zero status code](https://github.com/lholota/LH.CommandLine/wiki/Status-codes).
 
 ## Async Commands
+In addition to having the ICommand and ICommand<TArgs>, there are also [IAsyncCommand](...) and [IAsyncCommand<TArgs>](...). The difference is that instead of the execute method, it has ExecuteAsync method which returns a _System.Threading.Tasks.Task_.
+
+```csharp
+public class MyCommand : IAsyncCommand<MyArgs>
+{
+   public async Task ExecuteAsync(MyArgs args)
+   {
+      await MyAsyncCall().ConfigureAwait(false);
+   }
+}
+```
 
 ## Command Groups
 
