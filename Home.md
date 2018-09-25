@@ -17,8 +17,8 @@ dotnet add package LH.CommandLine
 paket add LH.CommandLine
 ```
 
-# Quickstarts
-Below are code snippets of the important parts of the command line application. If you want to see the source code of the whole application, take a look into the [Quickstarts](https://github.com/lholota/LH.CommandLine/tree/master/quickstarts) directory.
+# Examples
+Below are code snippets of the important parts of the command line application. If you want to see the source code of the whole application, take a look into the [Examples](https://github.com/lholota/LH.CommandLine/tree/master/examples) directory.
 
 ## Simple app
 
@@ -100,6 +100,47 @@ public class MyCommand : IAsyncCommand<MyArgs>
 ```
 
 ## Command Groups
+If you are writing an application with many commands, chances are you will want to structure them. This is the approach used for example by Azure CLI, AWS CLI or Kubectl where you can enter a command like this ```aws dynamodb list-tables ...parameters...```. This library allows you to create groups. The groups can also be nested as shown in the example below.
+
+```csharp
+static void Main(string[] args)
+{
+   var commandLineApp = new CommandLineApplication();
+
+   commandLineApp.AddGroup("dynamodb", group => {
+
+      group.AddCommand<ListTablesCommand>("list-tables");
+      group.AddCommand<DeleteTableCommand>("delete-table");
+
+      group.AddGroup("nested-group", nestedGroup => {
+         group.AddCommand<SomeOtherCommand>("some-other-command");
+      });
+   });
+
+   commandLineApp.Run(args);
+}
+```
+
+Now we can execute the commands with
+- ```dotnet <your-project-name>.dll dynamodb list-tables```
+- ```dotnet <your-project-name>.dll dynamodb delete-table```
+- ```dotnet <your-project-name>.dll dynamodb nested-group some-other-command```
+
+## Error handling
+
+### Exceptions
+There are two ways the CommandLineApplication handles exceptions throw from the commands, you can choose the way by the method you execute the application:
+- Using the ```Run(string[])``` method as shown in the examples above. This way the CommandLineApplication will catch any exception your command might throw, write them to the error output and return **status code 100**.
+- Using the ```RunOrThrow(string[])``` method, this this case the exceptions thrown by the commands will bubble up and it's up to you to handle them as you need.
+
+### User errors
+The CommandLineApplication also handles the use cases when the user enters invalid input. When the input is invalid, the point is to show the user as specific help as possible so that they can fix the input. So what could go wrong?
+- The user enters a command which doesn't exist, in this case:
+  - Help will be written into the standard output - help with the list of the commands available either in the whole application or in last [Command group](wiki#command-groups) which was correct,
+  - status code 1 will be returned.
+- The user enters a correct command name, but provides invalid parameters, in this case:
+  - Help for the command will be written into the standard output
+  - Status code 2 will be returned
 
 ## Dependency Injection
 
