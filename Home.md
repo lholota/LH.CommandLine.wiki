@@ -71,6 +71,10 @@ static void Main(string[] args)
 
 Now we run the application and pass the name using ```dotnet <your-project-name>.dll my --name John Doe``` or ```dotnet <your-project-name>.dll my -n John Doe```.
 
+### Supported types
+
+### Options, Arguments and Switches
+
 ### Validating Options
 The options can also be automatically validated. The library uses the validation attributes located in the ```System.ComponentModel.DataAnnotations``` namespace (these are the same attributes ASP.NET Core uses to validate models).
 
