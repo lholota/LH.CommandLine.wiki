@@ -111,6 +111,8 @@ public class MyArgs
 ```
 The user can then execute the command with ```dotnet <your-project-name>.dll command --set-flag``` to set MyBoolProperty to true or The user can then execute the command with ```dotnet <your-project-name>.dll command --verbose``` to set the MyEnumProperty to LogLevel.Verbose.
 
+Option, Argument and Switch can be combined and can even all be used on the same property. Just keep in mind it should still be understandable for the user and that **the value can be set to each property only once** (otherwise the library wouldn't know which value is the right one).
+
 ### Validating Options
 The options can also be automatically validated. The library uses the validation attributes located in the ```System.ComponentModel.DataAnnotations``` namespace (these are the same attributes ASP.NET Core uses to validate models).
 
