@@ -69,11 +69,47 @@ static void Main(string[] args)
 }
 ```
 
-Now we run the application and pass the name using ```dotnet <your-project-name>.dll my --name John Doe``` or ```dotnet <your-project-name>.dll my -n John Doe```.
+Now we run the application and pass the name using ```dotnet <your-project-name>.dll my --name "John Doe"``` or ```dotnet <your-project-name>.dll my -n "John Doe"```.
 
 ### Supported types
 
 ### Options, Arguments and Switches
+
+There are more ways how to get the values user enters into the properties of your Args class:
+- **Options** - these take a short name and/or a long name:
+```csharp
+public class MyArgs
+{
+   [Option('n', "name")]
+   public string Name { get; set; }
+}
+```
+The user then enters the value by using ```--name <value>``` or ```-n <value>```
+- **Arguments** - These are positional arguments, and you have to specify its index. This is usually aimed for more frequent commands or for more advanced users. There are a couple of restrictions if you decide to use positional arguments:
+  - There must be an argument with index 0
+  - The indices must be continuous (e.g. 0,1,2,3,...).
+
+```csharp
+public class MyArgs
+{
+   [Argument(0)]
+   public string Name { get; set; }
+}
+```
+The user can then execute the command with ```dotnet <your-project-name>.dll command "John Doe"```
+
+- **Switches** - These set a specific constant value to the property. They can be used for example for boolean properties where the switch sets it to true, otherwise it has its default value false, but they work with any data type.
+```csharp
+public class MyArgs
+{
+   [Switch("set-flag", true)]
+   public bool MyBoolProperty { get; set; }
+
+   [Switch("verbose", LogLevel.Verbose)]
+   public LogLevel MyEnumProperty { get; set; }
+}
+```
+The user can then execute the command with ```dotnet <your-project-name>.dll command --set-flag``` to set MyBoolProperty to true or The user can then execute the command with ```dotnet <your-project-name>.dll command --verbose``` to set the MyEnumProperty to LogLevel.Verbose.
 
 ### Validating Options
 The options can also be automatically validated. The library uses the validation attributes located in the ```System.ComponentModel.DataAnnotations``` namespace (these are the same attributes ASP.NET Core uses to validate models).
