@@ -168,6 +168,22 @@ Now we can execute the commands with
 - ```dotnet <your-project-name>.dll dynamodb delete-table```
 - ```dotnet <your-project-name>.dll dynamodb nested-group some-other-command```
 
+### Root Command
+By default if the user tries to execute the command group directly (e.g. - ```dotnet <your-project-name>.dll dynamodb``` in the previous example), they will be just shown with the list of available commands as there is nothing else to execute. If you need to, you can change this behaviour and execute your own logic:
+
+```csharp
+static void Main(string[] args)
+{
+   var commandLineApp = new CommandLineApplication();
+
+   commandLineApp.AddGroup("dynamodb", group => {
+      group.SetRootCommand<MyCommand>();
+   });
+
+   commandLineApp.Run(args);
+}
+```
+
 ## Error handling
 
 ### Exceptions
