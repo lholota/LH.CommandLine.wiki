@@ -240,8 +240,32 @@ The CommandLineApplication also handles the use cases when the user enters inval
   - Help for the command will be written into the standard output
   - Status code 2 will be returned
 
-## Dependency Injection
-If you would like the commands, converters and other objects to be instantiated using an IoC container, it is possible. You just need to add the [LH.CommandLine.DepenendencyInjection nuget package](https://www.nuget.org/packages/LH.CommandLine.DependencyInjection) and instead of using the CommandLineApplication class, use the **DICommandLineApplication** as shown in the example below.
+## Custom options and value converters factory
+If you would like the commands, converters and other objects to be instantiated using a different logic, it is possible. 
+
+### Providing a custom factory
+If the constraints for options and value converters don't find your needs, you can provide your own factory. This is done by create a class derived from the ```ActivatorFactory``` class and overriding the methods you need:
+
+```csharp
+public class MyFactory : ActivatorFactory
+{
+   public override T CreateValueConverter<T>()
+   {
+       // Your logic here
+   }
+}
+
+static void Main(string[] args)
+{
+   var myFactory = new MyFactory();
+   var commandLineApp = new CommandLineApplication(myFactory);
+   commandLineApp.AddCommand<IMyCommand>("my");
+   commandLineApp.Run(args);
+}
+```
+
+### Dependency injection
+Another option is to use dependency injection. If you are using the .NET Core dependency injection framework, the factory has been created for you, you just need to use it. First, you need to add the [LH.CommandLine.DepenendencyInjection nuget package](https://www.nuget.org/packages/LH.CommandLine.DependencyInjection) and pass the ```DependencyInjectionFactory``` as shown below.
 
 ```csharp
 static void Main(string[] args)
@@ -250,7 +274,8 @@ static void Main(string[] args)
    services.AddSingleton<IMyService, MyService>();
    services.AddTransient<IMyCommand, MyCommand>();
 
-   var commandLineApp = new DICommandLineApplication(services);
+   var factory = new DependencyInjectionFactory(services);
+   var commandLineApp = new CommandLineApplication(factory);
    commandLineApp.AddCommand<IMyCommand>("my");
    commandLineApp.Run(args);
 }
