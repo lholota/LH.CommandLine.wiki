@@ -73,10 +73,10 @@ Now we run the application and pass the name using ```dotnet <your-project-name>
 
 ### Options constructor
 The library supports several methods of creating an instance of the options and assigning value to it:
-- public parameterless constructor, all option properties have a public setter,
 - public constructor with a parameter for each option property named exactly the same as the property (case can obviously differ). The properties do not need to have a public setter, this way you can create an immutable options object.
-- [Dependency injection](https://TODO) where the instance will be created using the container
-- You can provide a [custom factory](https://TODO) where you create the instance using your own logic
+- public parameterless constructor, all option properties have a public setter.
+- [dependency injection](https://TODO) where the instance will be created using the container.
+- provide a [custom factory](https://TODO) where you create the instance using your own logic.
 
 ### Supported types
 The properties in the option class can be virtually of any value. Some are supported out of the box, if the type you need is not listed in the table below, you will just need to provide a value parser.
