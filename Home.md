@@ -204,8 +204,8 @@ static void Main(string[] args)
 ```
 
 Now we can execute the commands with:
-- ```dotnet <your-project-name>.dll group1 cmd1```
-- ```dotnet <your-project-name>.dll group1 cmd2```
+- ```dotnet <your-project-name>.dll group cmd1```
+- ```dotnet <your-project-name>.dll group cmd2```
 - ```dotnet <your-project-name>.dll cmd3```
 - ```dotnet <your-project-name>.dll cmd3 deep-cmd```
 
