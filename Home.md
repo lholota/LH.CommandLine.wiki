@@ -231,9 +231,59 @@ static void Main(string[] args)
 ```
 
 ## Customizing help
-### Commands
-By default, the text of the help is generated automatically. The text of the help is assembled from several parts:
-- Description of the command - you can specify this by adding a ```DescriptionAttribute``` to the command class
-- Description of the options - you can specify this by adding a ```DescriptionAttribute``` to the option property
+By default, the library generates help so it can give the user a hint in case they enter invalid parameters. To improve the help, you can supply the description for the Commands, Command groups and parameters. If you are building a large application with many commands and you would like to include the examples of usage, I recommend replacing the default help.
 
-### Command groups
+### Adding description
+```csharp
+public class MyArgs
+{
+   [Option('n', "name")]
+   [Description("The name of the person you want to display on the screen.")]
+   public string Name { get; set; }
+}
+
+[Description("My magical command which solves all the problems in the world.")]
+public class MyCommand : ICommand<MyArgs>
+{
+   public void Execute(MyArgs args)
+   {
+      Console.WriteLine("Hello, {0}", args.Name);
+   }
+}
+
+static void Main(string[] args)
+{
+   var commandLineApp = new CommandLineApplication();
+
+   commandLineApp.AddGroup("group", group => {
+      group.Description = "This group contains a lot of commands";
+      group.AddCommand<MyCommand>("cmd");
+   });
+
+   commandLineApp.Run(args);
+}
+```
+
+### Replacing the default help
+As you can see in the previous example, the description is tightly tied to the class with the options or the command. This is not ideal as the library is on purpose structured to support reuse - e.g. you can use the same class with options for two different commands. In this case you might want to add a different description for the options. Professional command line apps also usually come with an extensive help which includes examples of usage, long description of each option etc. The good news is that the library has support for this, the bad news is that you are going to have to write it yourself.
+
+```csharp
+static void Main(string[] args)
+{
+   var commandLineApp = new CommandLineApplication();
+
+   commandLineApp.AddGroup("group", group => {
+      group.SetHelp(MyHelpConstants.HelpText);
+
+      group.AddCommand<MyCommand>("cmd1").SetHelp(() => "Text of the help");
+      group.AddCommand<MyCommand>("cmd2").SetHelpFromEmbeddedResource("name.of.my.file.txt");
+   });
+
+   commandLineApp.Run(args);
+}
+```
+
+As shown in the example above, there are several options how to provider the help text:
+- ```SetHelp(string)``` - if you have the help as a simple string
+- ```SetHelp(Func<string>)``` - if you want to build the help dynamically using your own logic
+- ```SetHelpFromEmbeddedResource(string)``` - if you want to write the help into a text file you embed into the assembly, just provide the name of the resource, the library will take care of loading it
