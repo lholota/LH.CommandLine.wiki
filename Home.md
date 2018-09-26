@@ -31,7 +31,7 @@ public class MyCommand : ICommand
 
 static void Main(string[] args)
 {
-   CommandLineApplication
+   CommandLineApplication.Create()
       .WithRootCommand<MyCommand>()
       .Run(arg);
 }
@@ -77,7 +77,7 @@ public class MyCommand : ICommand<MyArgs>
 
 static void Main(string[] args)
 {
-   CommandLineApplication
+   CommandLineApplication.Create()
       .WithRootCommand<MyArgs, MyCommand>("my")
       .Run(args);
 }
@@ -188,7 +188,7 @@ If you are writing an application with many commands, chances are you will want 
 ```csharp
 static void Main(string[] args)
 {
-   CommandLineApplication
+   CommandLineApplication.Create()
       .WithRootCommandGroup(rootGroup => {
           rootGroup.AddCommandGroup("group", group => {
              group.AddCommand<SomeCommand>("cmd1");
@@ -231,21 +231,27 @@ The CommandLineApplication also handles the use cases when the user enters inval
 If you would like the commands, parsers and other objects to be instantiated using a different logic, it is possible. 
 
 ### Providing a custom factory
-If the constraints for commands, options or value parsers don't find your needs, you can provide your own factory. This is done by creating a class derived from the ```ActivatorFactory``` class and overriding the methods you need:
+If the constraints for commands, options or value parsers don't find your needs, you can provide your own factory. This is done by implementing the ```IParserFactory```, ```IOptionsFactory``` and/or ```ICommandFactory``` interface and passing the factory when you configure the application:
 
 ```csharp
-public class MyFactory : ActivatorFactory
+public class MyParserFactory : IParserFactory
 {
    public override T CreateValueParser<T>()
    {
        // Your logic here
    }
+}
 
+public class MyCommandFactory : ICommandFactory
+{
    public override T CreateCommand<T>()
    {
        // Your logic here
    }
+}
 
+public class MyOptionsFactory : IOptionsFactory
+{
    public override T CreateOptions<T>()
    {
        // Your logic here
@@ -254,10 +260,12 @@ public class MyFactory : ActivatorFactory
 
 static void Main(string[] args)
 {
-   var myFactory = new MyFactory();
-   var commandLineApp = new CommandLineApplication(myFactory);
-   commandLineApp.AddCommand<IMyCommand>("my");
-   commandLineApp.Run(args);
+   CommandLineApplication.Create()
+      .WithOptionsFactory(new MyOptionsFactory())
+      .WithCommandFactory(new MyCommandFactory())
+      .WithParserFactory(new MyParserFactory())
+      .WithRootCommand<IMyCommand>()
+      .Run(args);
 }
 ```
 
@@ -271,10 +279,10 @@ static void Main(string[] args)
    services.AddSingleton<IMyService, MyService>();
    services.AddTransient<IMyCommand, MyCommand>();
 
-   var factory = new DependencyInjectionFactory(services);
-   var commandLineApp = new CommandLineApplication(factory);
-   commandLineApp.AddCommand<IMyCommand>("my");
-   commandLineApp.Run(args);
+   CommandLineApplication.Create()
+       .WithDependencyInjection(services)
+       .WithRootCommand<IMyCommand>()
+       .Run(args);
 }
 ```
 
@@ -286,9 +294,11 @@ By default the version command writes the name and the version of the executing 
 ```csharp
 static void Main(string[] args)
 {
-   var commandLineApp = new CommandLineApplication(services);
-   commandLineApp.AddCommand<MyVersionCommand>("version");
-   commandLineApp.Run(args);
+   CommandLineApplication.Create()
+      .WithRootCommand<MyCommand>(root => {
+         root.AddCommand<MyVersionCommand>("version");
+      })
+      .Run(args);
 }
 ```
 
@@ -315,14 +325,12 @@ public class MyCommand : ICommand<MyArgs>
 
 static void Main(string[] args)
 {
-   var commandLineApp = new CommandLineApplication();
-
-   commandLineApp.AddGroup("group", group => {
-      group.Description = "This group contains a lot of commands";
-      group.AddCommand<MyCommand>("cmd");
-   });
-
-   commandLineApp.Run(args);
+   CommandLineApplication.Create()
+      .WithRootCommandGroup(group => {
+          group.WithDescription("This group contains a lot of commands");
+          group.AddCommand<MyCommand>("cmd");
+      })
+      .Run(args);
 }
 ```
 
@@ -332,20 +340,23 @@ As you can see in the previous example, the description is tightly tied to the c
 ```csharp
 static void Main(string[] args)
 {
-   var commandLineApp = new CommandLineApplication();
+   CommandLineApplication.Create()
+      .WithRootCommandGroup(root => {
+          root.WithHelp(MyHelpConstants.HelpText);
 
-   commandLineApp.AddGroup("group", group => {
-      group.SetHelp(MyHelpConstants.HelpText);
+          root.AddCommand<MyCommand>("cmd1", cfg => 
+             cfg.WithHelp(() => "Text of the help")
+          );
 
-      group.AddCommand<MyCommand>("cmd1", cfg => cfg.SetHelp(() => "Text of the help"));
-      group.AddCommand<MyCommand>("cmd2", cfg => cfg.SetHelpFromEmbeddedResource("name.of.my.file.txt"));
-   });
-
-   commandLineApp.Run(args);
+          root.AddCommand<MyCommand>("cmd2", cfg => 
+             cfg.WithHelpFromEmbeddedResource("name.of.my.file.txt")
+          );
+      })
+      .Run(args);
 }
 ```
 
 As shown in the example above, there are several options how to provider the help text:
-- ```SetHelp(string)``` - if you have the help as a simple string
-- ```SetHelp(Func<string>)``` - if you want to build the help dynamically using your own logic
-- ```SetHelpFromEmbeddedResource(string)``` - if you want to write the help into a text file you embed into the assembly, just provide the name of the resource, the library will take care of loading it
+- ```WithHelp(string)``` - if you have the help as a simple string
+- ```WithHelp(Func<string>)``` - if you want to build the help dynamically using your own logic
+- ```WithHelpFromEmbeddedResource(string)``` - if you want to write the help into a text file you embed into the assembly, just provide the name of the resource, the library will take care of loading it
