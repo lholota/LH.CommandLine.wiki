@@ -17,10 +17,8 @@ dotnet add package LH.CommandLine
 paket add LH.CommandLine
 ```
 
-# Examples
-Below are code snippets of the important parts of the command line application. If you want to see the source code of the whole application, take a look into the [Examples](https://github.com/lholota/LH.CommandLine/tree/master/examples) directory.
-
-## Simple app
+## Quickstart
+In this and the following sections, you can find examples of how to use the library. If you want to see the fulle source code of the whole application, take a look into the [examples](https://github.com/lholota/LH.CommandLine/tree/master/examples) directory.
 
 ```csharp
 public class MyCommand : ICommand
