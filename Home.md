@@ -31,13 +31,13 @@ public class MyCommand : ICommand
 
 static void Main(string[] args)
 {
-   var commandLineApp = new CommandLineApplication();
-   commandLineApp.AddCommand<MyCommand>("my");
-   commandLineApp.Run(args);
+   CommandLineApplication
+      .WithRootCommand<MyCommand>()
+      .Run(arg);
 }
 ```
 
-If you now run your application with ```dotnet <your-project-name>.dll my```, you should see the Hello, world in the console output. There's more though :wink: There are some commands which are built-in:
+If you now run your application with ```dotnet <your-project-name>.dll```, you should see the Hello, world in the console output. There's more though :wink: There are some commands which are built-in:
 - **Version** - this command writes the version of the executing assembly into the output. This command can be executed using ```dotnet <your-project-name>.dll version```, if you would like to change the behavior of this command, see the [Customizing Version Command](#customizing-version-command) section
 - **Help** - when you execute the application using ```dotnet <your-project-name>.dll help``` or you specify invalid command or options, the help text will be written to the output. You can find more about the help and how to customize it in the [Help page](https://github.com/lholota/LH.CommandLine/wiki/Help).
 
@@ -77,9 +77,9 @@ public class MyCommand : ICommand<MyArgs>
 
 static void Main(string[] args)
 {
-   var commandLineApp = new CommandLineApplication();
-   commandLineApp.AddCommand<MyArgs, MyCommand>("my");
-   commandLineApp.Run(args);
+   CommandLineApplication
+      .WithRootCommand<MyArgs, MyCommand>("my")
+      .Run(args);
 }
 ```
 
@@ -188,34 +188,26 @@ If you are writing an application with many commands, chances are you will want 
 ```csharp
 static void Main(string[] args)
 {
-   var commandLineApp = new CommandLineApplication();
+   CommandLineApplication
+      .WithRootCommandGroup(rootGroup => {
+          rootGroup.AddCommandGroup("group", group => {
+             group.AddCommand<SomeCommand>("cmd1");
+             group.AddCommand<SomeCommand>("cmd2");
+          });
 
-   // You can create a group
-   commandLineApp.AddGroup("group", group => {
-
-      group.AddCommand<SomeCommand>("cmd1");
-      group.AddCommand<SomeCommand>("cmd2");
-
-      group.AddGroup("nested-group", nestedGroup => {
-         group.AddCommand<SomeCommand>("cmd-in-nested-group");
-      });
-   });
-
-   // Or nest the commands under other commands
-   commandLineApp.AddCommand<MyCommand>("root-cmd", cmdConfig => {
-      cmdConfig.AddCommand<SomeOtherCommand>("cmd3");
-   });
-
-   commandLineApp.Run(args);
+          rootGroup.AddCommand<SomeCommand>("cmd3", cmd3 => {
+              cmd3.AddCommand<SomeOtherCommand>("deep-cmd")
+          });
+      })
+      .Run(args);
 }
 ```
 
 Now we can execute the commands with:
-- ```dotnet <your-project-name>.dll group cmd1```
-- ```dotnet <your-project-name>.dll group cmd2```
-- ```dotnet <your-project-name>.dll group nested-group cmd-in-nested-group```
-- ```dotnet <your-project-name>.dll root-cmd```
-- ```dotnet <your-project-name>.dll root-cmd cmd3```
+- ```dotnet <your-project-name>.dll group1 cmd1```
+- ```dotnet <your-project-name>.dll group1 cmd2```
+- ```dotnet <your-project-name>.dll cmd3```
+- ```dotnet <your-project-name>.dll cmd3 deep-cmd```
 
 What happens if the user tries to execute the command groups (e.g. ```dotnet <your-project-name>.dll group```)? In this case the library will show the help text for the command group. It is essentially an alias for ```dotnet <your-project-name>.dll group help```.
 
