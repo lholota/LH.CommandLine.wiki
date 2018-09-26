@@ -1,4 +1,4 @@
-# What can it do?
+# About
 The LH.CommandLine library contains a toolset which can help you build complex command line applications. Ever used git, kubectl or other app with a long list of commands it supported? This point of this library is to make development of such applications simpler and a lot quicker.
 
 # Installation
