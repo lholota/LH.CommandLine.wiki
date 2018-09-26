@@ -1,19 +1,19 @@
-### [About](https://github.com/lholota/LH.CommandLine/wiki/Home)
-### [About](https://github.com/lholota/LH.CommandLine/wiki/Home)
-### [About](https://github.com/lholota/LH.CommandLine/wiki/Home)
-**[Installation](https://github.com/lholota/LH.CommandLine/wiki/Home)**<br />
-**[Examples](https://github.com/lholota/LH.CommandLine/wiki/Home)**<br />
-&nbsp;&nbsp;&nbsp;[Simple app](https://github.com/lholota/LH.CommandLine/wiki/Home)<br />
-&nbsp;&nbsp;&nbsp;[Command options](https://github.com/lholota/LH.CommandLine/wiki/Home)<br />
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[Supported types](https://github.com/lholota/LH.CommandLine/wiki/Home)<br />
------
-
-- [Simple app](https://github.com/lholota/LH.CommandLine/wiki/Home)
-- [Command options](https://github.com/lholota/LH.CommandLine/wiki/Home)
-    - [Supported types](https://github.com/lholota/LH.CommandLine/wiki/Home)
-    - [Options, Arguments and Switches](https://github.com/lholota/LH.CommandLine/wiki/Home)
-    - [Validating options](https://github.com/lholota/LH.CommandLine/wiki/Home)
-- [Async Commands](https://github.com/lholota/LH.CommandLine/wiki/Home)
-- [Command groups](https://github.com/lholota/LH.CommandLine/wiki/Home)
-- [Help for the users](https://github.com/lholota/LH.CommandLine/wiki/Home)
-- [Dependency injection](https://github.com/lholota/LH.CommandLine/wiki/Home)
+### LH.CommandLine
+- [About](https://github.com/lholota/LH.CommandLine/wiki/Home)
+- [Installation](https://github.com/lholota/LH.CommandLine/wiki/Home)
+- [Examples](https://github.com/lholota/LH.CommandLine/wiki/Home)
+  - [Simple app](https://github.com/lholota/LH.CommandLine/wiki/Home)
+  - [Command options](https://github.com/lholota/LH.CommandLine/wiki/Home)
+      - [Supported types](https://github.com/lholota/LH.CommandLine/wiki/Home)
+      - [Options, Arguments and Switches](https://github.com/lholota/LH.CommandLine/wiki/Home)
+      - [Validating options](https://github.com/lholota/LH.CommandLine/wiki/Home)
+  - [Async Commands](https://github.com/lholota/LH.CommandLine/wiki/Home)
+  - [Command groups](https://github.com/lholota/LH.CommandLine/wiki/Home)
+  - [Error handling](https://github.com/lholota/LH.CommandLine/wiki/Home)
+    - [Exceptions](https://github.com/lholota/LH.CommandLine/wiki/Home)
+    - [User input errors](https://github.com/lholota/LH.CommandLine/wiki/Home)
+  - [Dependency injection](https://github.com/lholota/LH.CommandLine/wiki/Home)
+  - [Customizing version command](https://github.com/lholota/LH.CommandLine/wiki/Home)
+  - [Customizing help](https://github.com/lholota/LH.CommandLine/wiki/Home)
+    - [Adding description](https://github.com/lholota/LH.CommandLine/wiki/Home)
+    - [Replacing the default help](https://github.com/lholota/LH.CommandLine/wiki/Home)
