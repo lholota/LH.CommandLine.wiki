@@ -179,7 +179,7 @@ public class MyCommand : IAsyncCommand<MyArgs>
 }
 ```
 
-## Nesting commands
+## Nesting/structuring commands
 If you are writing an application with many commands, chances are you will want to nest them into a tree-like structure. It is the approach used for example by Azure CLI, AWS CLI or Kubectl where you can enter a command like this ```aws dynamodb list-tables ...parameters...```. 
 
 ```csharp
