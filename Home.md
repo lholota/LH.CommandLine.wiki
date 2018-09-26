@@ -41,6 +41,22 @@ If you now run your application with ```dotnet <your-project-name>.dll my```, yo
 - **Version** - this command writes the version of the executing assembly into the output. This command can be executed using ```dotnet <your-project-name>.dll version```, if you would like to change the behavior of this command, see the [Customizing Version Command](#customizing-version-command) section
 - **Help** - when you execute the application using ```dotnet <your-project-name>.dll help``` or you specify invalid command or options, the help text will be written to the output. You can find more about the help and how to customize it in the [Help page](https://github.com/lholota/LH.CommandLine/wiki/Help).
 
+## Commands
+Commands are the most basic building blocks. These classes containing the logic that will be executed, they implement either ```ICommand``` or ```ICommand<TOptions>``` or their async versions as described in the next section. The commands must have a public parameterless constructor (or you can provide a [custom factory](https://github.com/lholota/LH.CommandLine/wiki#providing-a-custom-factory) or use [dependency injection](https://github.com/lholota/LH.CommandLine/wiki#dependency-injection)).
+
+### Async Commands
+In addition to having the ICommand and ICommand<TArgs>, there are also [IAsyncCommand](...) and [IAsyncCommand<TArgs>](...). The difference is that instead of the execute method, it has ExecuteAsync method which returns a _System.Threading.Tasks.Task_.
+
+```csharp
+public class MyCommand : IAsyncCommand<MyArgs>
+{
+   public async Task ExecuteAsync(MyArgs args)
+   {
+      await MyAsyncCall().ConfigureAwait(false);
+   }
+}
+```
+
 ## Command Options
 If you are creating a real world application, chances are you will need to pass some values to the command. Let's update the example from above and add them:
 
@@ -165,19 +181,6 @@ public class MyArgs
 ```
 
 This will validate that the value was supplied in the command line arguments and that it matches the regular expression. The benefit is that you don't have to worry about the validation in your logic. If the options validation fails, your command is never executed. The application will display the help for the command and return a [non-zero status code](https://github.com/lholota/LH.CommandLine/wiki/Status-codes).
-
-## Async Commands
-In addition to having the ICommand and ICommand<TArgs>, there are also [IAsyncCommand](...) and [IAsyncCommand<TArgs>](...). The difference is that instead of the execute method, it has ExecuteAsync method which returns a _System.Threading.Tasks.Task_.
-
-```csharp
-public class MyCommand : IAsyncCommand<MyArgs>
-{
-   public async Task ExecuteAsync(MyArgs args)
-   {
-      await MyAsyncCall().ConfigureAwait(false);
-   }
-}
-```
 
 ## Nesting/structuring commands
 If you are writing an application with many commands, chances are you will want to nest them into a tree-like structure. It is the approach used for example by Azure CLI, AWS CLI or Kubectl where you can enter a command like this ```aws dynamodb list-tables ...parameters...```. 
