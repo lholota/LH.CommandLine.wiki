@@ -16,4 +16,4 @@
   - [Customizing version command](https://github.com/lholota/LH.CommandLine/wiki/Home)
   - [Customizing help](https://github.com/lholota/LH.CommandLine/wiki/Home)
     - [Adding description](https://github.com/lholota/LH.CommandLine/wiki/Home)
-    - [Replacing the default help](https://github.com/lholota/LH.CommandLine/wiki/Home)
+    - [Using custom help](https://github.com/lholota/LH.CommandLine/wiki/Home)
