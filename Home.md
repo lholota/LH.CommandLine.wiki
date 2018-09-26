@@ -236,12 +236,22 @@ The CommandLineApplication also handles the use cases when the user enters inval
 If you would like the commands, parsers and other objects to be instantiated using a different logic, it is possible. 
 
 ### Providing a custom factory
-If the constraints for options and value parsers don't find your needs, you can provide your own factory. This is done by create a class derived from the ```ActivatorFactory``` class and overriding the methods you need:
+If the constraints for commands, options or value parsers don't find your needs, you can provide your own factory. This is done by creating a class derived from the ```ActivatorFactory``` class and overriding the methods you need:
 
 ```csharp
 public class MyFactory : ActivatorFactory
 {
    public override T CreateValueParser<T>()
+   {
+       // Your logic here
+   }
+
+   public override T CreateCommand<T>()
+   {
+       // Your logic here
+   }
+
+   public override T CreateOptions<T>()
    {
        // Your logic here
    }
