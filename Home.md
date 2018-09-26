@@ -79,22 +79,22 @@ The library supports several methods of creating an instance of the options and 
 - You can provide a [custom factory](https://TODO) where you create the instance using your own logic
 
 ### Supported types
-The properties in the option class can be virtually of any value. Some are supported out of the box, if the type you need is not listed in the table below, you will just need to provide a value converter.
+The properties in the option class can be virtually of any value. Some are supported out of the box, if the type you need is not listed in the table below, you will just need to provide a value parser.
 
 | Type | Notes |
 |------|------|
 | bool | |
 | string | |
 | Enum | Any enumeration, both name and the numeric value are supported |
-| short, int, long, decimal, float, double | Parsing is implemented using built-in logic (e.g. int.Parse) which uses the current culture to define the character for decimal or thousand separators. If you want different behaviour, you either need to see the CurrentCulture or provide your own value converter. |
-| T[], <br />List\<T\>, IList\<T\>, IReadOnlyList\<T\>, <br />Collection\<T\>, ICollection\<T\>, IReadOnlyCollection\<T\>,<br />IEnumerable\<T\> | The collections are supported out of the box. If you need to define a collection with not supported item type, provide the value converter, it will be used to parse the individual items. |
+| short, int, long, decimal, float, double | Parsing is implemented using built-in logic (e.g. int.Parse) which uses the current culture to define the character for decimal or thousand separators. If you want different behaviour, you either need to see the CurrentCulture or provide your own value parser. |
+| T[], <br />List\<T\>, IList\<T\>, IReadOnlyList\<T\>, <br />Collection\<T\>, ICollection\<T\>, IReadOnlyCollection\<T\>,<br />IEnumerable\<T\> | The collections are supported out of the box. If you need to define a collection with not supported item type, provide the value parser, it will be used to parse the individual items. |
 | byte[] | Array of bytes has a special behaviour since we don't usually need to care about the individual bytes but the array as a whole. There are multiple ways to enter the array of bytes, so in this case you will need to provide a value parser. There are two value parsers built-in: [Base64ByteArrayParser](https://TODO) and [HexByteArrayParser](https://TODO) |
 
-### Value converters
+### Value parsers
 If you need to create an option property of an unsupported type or you want to parse the value using your own logic, you can do this by adding the [ValueParserAttribute](https://TODO) as shown below.
 
 ```csharp
-public class MyIntConverter : IValueParser<int>
+public class MyIntParser : IValueParser<int>
 {
    public int Parse(string rawValue)
    {
@@ -105,7 +105,7 @@ public class MyIntConverter : IValueParser<int>
 public class MyArgs
 {
    [Option('n', "number")]
-   [ValueParser(typeof(MyIntConverter))]
+   [ValueParser(typeof(MyIntParser))]
    public int Number { get; set; }
 }
 ```
@@ -240,16 +240,16 @@ The CommandLineApplication also handles the use cases when the user enters inval
   - Help for the command will be written into the standard output
   - Status code 2 will be returned
 
-## Custom options and value converters factory
-If you would like the commands, converters and other objects to be instantiated using a different logic, it is possible. 
+## Custom options and value parsers factory
+If you would like the commands, parsers and other objects to be instantiated using a different logic, it is possible. 
 
 ### Providing a custom factory
-If the constraints for options and value converters don't find your needs, you can provide your own factory. This is done by create a class derived from the ```ActivatorFactory``` class and overriding the methods you need:
+If the constraints for options and value parsers don't find your needs, you can provide your own factory. This is done by create a class derived from the ```ActivatorFactory``` class and overriding the methods you need:
 
 ```csharp
 public class MyFactory : ActivatorFactory
 {
-   public override T CreateValueConverter<T>()
+   public override T CreateValueParser<T>()
    {
        // Your logic here
    }
