@@ -69,7 +69,7 @@ static void Main(string[] args)
 
 Now we run the application and pass the name using ```dotnet <your-project-name>.dll my --name "John Doe"``` or ```dotnet <your-project-name>.dll my -n "John Doe"```.
 
-### Options constructor
+### Options construction
 The library supports several methods of creating an instance of the options and assigning value to it:
 - public constructor with a parameter for each option property named exactly the same as the property (case can obviously differ). The properties do not need to have a public setter, this way you can create an immutable options object.
 - public parameterless constructor, all option properties have a public setter.
