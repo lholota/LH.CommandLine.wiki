@@ -227,10 +227,10 @@ There are two ways the CommandLineApplication handles exceptions throw from the 
 The CommandLineApplication also handles the use cases when the user enters invalid input. When the input is invalid, the point is to show the user as specific help as possible so that they can fix the input. So what could go wrong?
 - The user enters a command which doesn't exist, in this case:
   - Help will be written into the standard output - help with the list of the commands available either in the whole application or in last [Command group](wiki#command-groups) which was correct,
-  - status code 1 will be returned.
+  - **status code 1** will be returned.
 - The user enters a correct command name, but provides invalid parameters, in this case:
   - Help for the command will be written into the standard output
-  - Status code 2 will be returned
+  - **Status code 2** will be returned
 
 ## Custom options and value parsers factory
 If you would like the commands, parsers and other objects to be instantiated using a different logic, it is possible. 
