@@ -71,7 +71,47 @@ static void Main(string[] args)
 
 Now we run the application and pass the name using ```dotnet <your-project-name>.dll my --name "John Doe"``` or ```dotnet <your-project-name>.dll my -n "John Doe"```.
 
+### Options constructor
+The library supports several methods of creating an instance of the options and assigning value to it:
+- public parameterless constructor, all option properties have a public setter,
+- public constructor with a parameter for each option property named exactly the same as the property (case can obviously differ). The properties do not need to have a public setter, this way you can create an immutable options object.
+- [Dependency injection](https://TODO) where the instance will be created using the container
+- You can provide a [custom factory](https://TODO) where you create the instance using your own logic
+
 ### Supported types
+The properties in the option class can be virtually of any value. Some are supported out of the box, if the type you need is not listed in the table below, you will just need to provide a value converter.
+
+| Type | Notes |
+|------|------|
+| bool | |
+| string | |
+| Enum | Any enumeration, both name and the numeric value are supported |
+| short, int, long, decimal, float, double | Parsing is implemented using built-in logic (e.g. int.Parse) which uses the current culture to define the character for decimal or thousand separators. If you want different behaviour, you either need to see the CurrentCulture or provide your own value converter. |
+| T[], <br />List\<T\>, IList\<T\>, IReadOnlyList\<T\>, <br />Collection\<T\>, ICollection\<T\>, IReadOnlyCollection\<T\>,<br />IEnumerable\<T\> | The collections are supported out of the box. If you need to define a collection with not supported item type, provide the value converter, it will be used to parse the individual items. |
+| byte[] | Array of bytes has a special behaviour since we don't usually need to care about the individual bytes but the array as a whole. There are multiple ways to enter the array of bytes, so in this case you will need to provide a value parser. There are two value parsers built-in: [Base64ByteArrayParser](https://TODO) and [HexByteArrayParser](https://TODO) |
+
+### Value converters
+If you need to create an option property of an unsupported type or you want to parse the value using your own logic, you can do this by adding the [ValueParserAttribute](https://TODO) as shown below.
+
+```csharp
+public class MyIntConverter : IValueParser<int>
+{
+   public int Parse(string rawValue)
+   {
+      return int.Parse(rawValue) + 1;
+   }
+}
+
+public class MyArgs
+{
+   [Option('n', "number")]
+   [ValueParser(typeof(MyIntConverter))]
+   public int Number { get; set; }
+}
+```
+When writing a custom value parser, please keep in mind:
+- There's no need to catch exceptions, the library will do this for you
+- The value parser must have a public parameterless constructor (unless you are using [Dependency injection](https://TODO) or a [custom factory](https://TODO))
 
 ### Options, Arguments and Switches
 
@@ -264,7 +304,7 @@ static void Main(string[] args)
 }
 ```
 
-### Replacing the default help
+### Using custom help
 As you can see in the previous example, the description is tightly tied to the class with the options or the command. This is not ideal as the library is on purpose structured to support reuse - e.g. you can use the same class with options for two different commands. In this case you might want to add a different description for the options. Professional command line apps also usually come with an extensive help which includes examples of usage, long description of each option etc. The good news is that the library has support for this, the bad news is that you are going to have to write it yourself.
 
 ```csharp
