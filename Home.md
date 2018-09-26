@@ -345,8 +345,8 @@ static void Main(string[] args)
    commandLineApp.AddGroup("group", group => {
       group.SetHelp(MyHelpConstants.HelpText);
 
-      group.AddCommand<MyCommand>("cmd1").SetHelp(() => "Text of the help");
-      group.AddCommand<MyCommand>("cmd2").SetHelpFromEmbeddedResource("name.of.my.file.txt");
+      group.AddCommand<MyCommand>("cmd1", cfg => cfg.SetHelp(() => "Text of the help"));
+      group.AddCommand<MyCommand>("cmd2", cfg => cfg.SetHelpFromEmbeddedResource("name.of.my.file.txt"));
    });
 
    commandLineApp.Run(args);
