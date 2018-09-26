@@ -9,7 +9,7 @@
     - [Options, Arguments and Switches](https://github.com/lholota/LH.CommandLine/wiki/Home#options-arguments-and-switches)
     - [Validating options](https://github.com/lholota/LH.CommandLine/wiki/Home#validating-options)
 - [Async Commands](https://github.com/lholota/LH.CommandLine/wiki/Home#async-commands)
-- [Command groups](https://github.com/lholota/LH.CommandLine/wiki/Home#command-groups)
+- [Nesting/structuring commands](https://github.com/lholota/LH.CommandLine/wiki/Home#nesting-structuring-commands)
 - [Error handling](https://github.com/lholota/LH.CommandLine/wiki/Home#error-handling)
   - [Exceptions](https://github.com/lholota/LH.CommandLine/wiki/Home#exceptions)
   - [User input errors](https://github.com/lholota/LH.CommandLine/wiki/Home#user-input-errors)
