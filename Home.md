@@ -188,45 +188,33 @@ static void Main(string[] args)
    var commandLineApp = new CommandLineApplication();
 
    // You can create a group
-   commandLineApp.AddGroup("dynamodb", group => {
+   commandLineApp.AddGroup("group", group => {
 
-      group.AddCommand<ListTablesCommand>("list-tables");
-      group.AddCommand<DeleteTableCommand>("delete-table");
+      group.AddCommand<SomeCommand>("cmd1");
+      group.AddCommand<SomeCommand>("cmd2");
 
       group.AddGroup("nested-group", nestedGroup => {
-         group.AddCommand<SomeOtherCommand>("some-other-command");
+         group.AddCommand<SomeCommand>("cmd-in-nested-group");
       });
    });
 
    // Or nest the commands under other commands
-   commandLineApp.AddCommand<MyCommand>("cmd", cmdConfig => {
-      cmdConfig.AddCommand<SomeOtherCommand>("nested");
+   commandLineApp.AddCommand<MyCommand>("root-cmd", cmdConfig => {
+      cmdConfig.AddCommand<SomeOtherCommand>("cmd3");
    });
 
    commandLineApp.Run(args);
 }
 ```
 
-Now we can execute the commands with
-- ```dotnet <your-project-name>.dll dynamodb list-tables```
-- ```dotnet <your-project-name>.dll dynamodb delete-table```
-- ```dotnet <your-project-name>.dll dynamodb nested-group some-other-command```
+Now we can execute the commands with:
+- ```dotnet <your-project-name>.dll group cmd1```
+- ```dotnet <your-project-name>.dll group cmd2```
+- ```dotnet <your-project-name>.dll group nested-group cmd-in-nested-group```
+- ```dotnet <your-project-name>.dll root-cmd```
+- ```dotnet <your-project-name>.dll root-cmd cmd3```
 
-### Root Command
-By default if the user tries to execute the command group directly (e.g. - ```dotnet <your-project-name>.dll dynamodb``` in the previous example), they will be just shown with the list of available commands as there is nothing else to execute. If you need to, you can change this behaviour and execute your own logic:
-
-```csharp
-static void Main(string[] args)
-{
-   var commandLineApp = new CommandLineApplication();
-
-   commandLineApp.AddGroup("dynamodb", group => {
-      group.SetRootCommand<MyCommand>();
-   });
-
-   commandLineApp.Run(args);
-}
-```
+What happens if the user tries to execute the command groups (e.g. ```dotnet <your-project-name>.dll group```)? In this case the library will show the help text for the command group. It is essentially an alias for ```dotnet <your-project-name>.dll group help```.
 
 ## Error handling
 
