@@ -179,14 +179,15 @@ public class MyCommand : IAsyncCommand<MyArgs>
 }
 ```
 
-## Command Groups
-If you are writing an application with many commands, chances are you will want to structure them. This is the approach used for example by Azure CLI, AWS CLI or Kubectl where you can enter a command like this ```aws dynamodb list-tables ...parameters...```. This library allows you to create groups. The groups can also be nested as shown in the example below.
+## Nesting commands
+If you are writing an application with many commands, chances are you will want to nest them into a tree-like structure. It is the approach used for example by Azure CLI, AWS CLI or Kubectl where you can enter a command like this ```aws dynamodb list-tables ...parameters...```. 
 
 ```csharp
 static void Main(string[] args)
 {
    var commandLineApp = new CommandLineApplication();
 
+   // You can create a group
    commandLineApp.AddGroup("dynamodb", group => {
 
       group.AddCommand<ListTablesCommand>("list-tables");
@@ -195,6 +196,11 @@ static void Main(string[] args)
       group.AddGroup("nested-group", nestedGroup => {
          group.AddCommand<SomeOtherCommand>("some-other-command");
       });
+   });
+
+   // Or nest the commands under other commands
+   commandLineApp.AddCommand<MyCommand>("cmd", cmdConfig => {
+      cmdConfig.AddCommand<SomeOtherCommand>("nested");
    });
 
    commandLineApp.Run(args);
