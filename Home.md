@@ -31,7 +31,7 @@ public class MyCommand : ICommand
 
 static void Main(string[] args)
 {
-   CommandLineApplication.Create()
+   CommandLineApplication
       .WithRootCommand<MyCommand>()
       .Run(arg);
 }
@@ -77,7 +77,7 @@ public class MyCommand : ICommand<MyArgs>
 
 static void Main(string[] args)
 {
-   CommandLineApplication.Create()
+   CommandLineApplication
       .WithRootCommand<MyArgs, MyCommand>("my")
       .Run(args);
 }
@@ -260,11 +260,11 @@ public class MyOptionsFactory : IOptionsFactory
 
 static void Main(string[] args)
 {
-   CommandLineApplication.Create()
+   CommandLineApplication
+      .WithRootCommand<IMyCommand>()
       .WithOptionsFactory(new MyOptionsFactory())
       .WithCommandFactory(new MyCommandFactory())
       .WithParserFactory(new MyParserFactory())
-      .WithRootCommand<IMyCommand>()
       .Run(args);
 }
 ```
@@ -279,9 +279,9 @@ static void Main(string[] args)
    services.AddSingleton<IMyService, MyService>();
    services.AddTransient<IMyCommand, MyCommand>();
 
-   CommandLineApplication.Create()
-       .WithDependencyInjection(services)
+   CommandLineApplication
        .WithRootCommand<IMyCommand>()
+       .WithDependencyInjection(services)
        .Run(args);
 }
 ```
