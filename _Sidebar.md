@@ -10,7 +10,7 @@
     - [Value parsers](https://github.com/lholota/LH.CommandLine/wiki/Home#value-parsers)
     - [Options, Arguments and Switches](https://github.com/lholota/LH.CommandLine/wiki/Home#options-arguments-and-switches)
     - [Validating options](https://github.com/lholota/LH.CommandLine/wiki/Home#validating-options)
-- [Nesting/structuring commands](https://github.com/lholota/LH.CommandLine/wiki#nestingstructuring-commands)
+- [Nesting/structuring commands](https://github.com/lholota/LH.CommandLine/wiki/Home#nestingstructuring-commands)
     - [WithRootCommand vs WithRootCommandGroup](https://github.com/lholota/LH.CommandLine/wiki/Home#withrootcommand-vs-withrootcommandgroup)
 - [Error handling](https://github.com/lholota/LH.CommandLine/wiki/Home#error-handling)
   - [Exceptions](https://github.com/lholota/LH.CommandLine/wiki/Home#exceptions)
