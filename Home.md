@@ -188,7 +188,7 @@ If you are writing an application with many commands, chances are you will want 
 ```csharp
 static void Main(string[] args)
 {
-   CommandLineApplication.Create()
+   CommandLineApplication
       .WithRootCommandGroup(rootGroup => {
           rootGroup.AddCommandGroup("group", group => {
              group.AddCommand<SomeCommand>("cmd1");
@@ -294,7 +294,7 @@ By default the version command writes the name and the version of the executing 
 ```csharp
 static void Main(string[] args)
 {
-   CommandLineApplication.Create()
+   CommandLineApplication
       .WithRootCommand<MyCommand>(root => {
          root.AddCommand<MyVersionCommand>("version");
       })
@@ -325,7 +325,7 @@ public class MyCommand : ICommand<MyArgs>
 
 static void Main(string[] args)
 {
-   CommandLineApplication.Create()
+   CommandLineApplication
       .WithRootCommandGroup(group => {
           group.WithDescription("This group contains a lot of commands");
           group.AddCommand<MyCommand>("cmd");
@@ -340,7 +340,7 @@ As you can see in the previous example, the description is tightly tied to the c
 ```csharp
 static void Main(string[] args)
 {
-   CommandLineApplication.Create()
+   CommandLineApplication
       .WithRootCommandGroup(root => {
           root.WithHelp(MyHelpConstants.HelpText);
 
