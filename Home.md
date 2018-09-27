@@ -211,6 +211,9 @@ Now we can execute the commands with:
 
 What happens if the user tries to execute the command groups (e.g. ```dotnet <your-project-name>.dll group```)? In this case the library will show the help text for the command group. It is essentially an alias for ```dotnet <your-project-name>.dll group help```.
 
+### WithRootCommand vs WithRootCommandGroup
+As you have probably noticed, most of the examples start with ```CommandLineApplication.WithRootCommand<T>(...)``` or ```CommandLineApplication.WithRootCommandGroup(...)```. As previously mentioned, adding commands and groups creates a tree-like structure. With these method you simply choose if the root of this tree is a group or a command (i.e. what happens when the user runs ```dotnet <your-project-name>.dll```.
+
 ## Error handling
 
 ### Exceptions
