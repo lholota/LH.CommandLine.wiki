@@ -32,7 +32,7 @@ public class MyCommand : ICommand
 static void Main(string[] args)
 {
    CommandLineApplication
-      .WithRootCommand<MyCommand>()
+      .FromSingleCommand<MyCommand>()
       .Run(arg);
 }
 ```
@@ -78,12 +78,12 @@ public class MyCommand : ICommand<MyArgs>
 static void Main(string[] args)
 {
    CommandLineApplication
-      .WithRootCommand<MyArgs, MyCommand>("my")
+      .FromSingleCommand<MyArgs, MyCommand>()
       .Run(args);
 }
 ```
 
-Now we run the application and pass the name using ```dotnet <your-project-name>.dll my --name "John Doe"``` or ```dotnet <your-project-name>.dll my -n "John Doe"```.
+Now we run the application and pass the name using ```dotnet <your-project-name>.dll --name "John Doe"``` or ```dotnet <your-project-name>.dll my -n "John Doe"```.
 
 ### Options construction
 The library supports several methods of creating an instance of the options and assigning value to it:
@@ -189,15 +189,13 @@ If you are writing an application with many commands, chances are you will want 
 static void Main(string[] args)
 {
    CommandLineApplication
-      .WithRootCommandGroup(rootGroup => {
+      .FromCommandGroup(rootGroup => {
           rootGroup.AddCommandGroup("group", group => {
              group.AddCommand<SomeCommand>("cmd1");
              group.AddCommand<SomeCommand>("cmd2");
           });
 
-          rootGroup.AddCommand<SomeCommand>("cmd3", cmd3 => {
-              cmd3.AddCommand<SomeOtherCommand>("deep-cmd")
-          });
+          rootGroup.AddCommand<SomeCommand>("cmd3");
       })
       .Run(args);
 }
@@ -207,12 +205,13 @@ Now we can execute the commands with:
 - ```dotnet <your-project-name>.dll group cmd1```
 - ```dotnet <your-project-name>.dll group cmd2```
 - ```dotnet <your-project-name>.dll cmd3```
-- ```dotnet <your-project-name>.dll cmd3 deep-cmd```
 
 What happens if the user tries to execute the command groups (e.g. ```dotnet <your-project-name>.dll group```)? In this case the library will show the help text for the command group. It is essentially an alias for ```dotnet <your-project-name>.dll group help```.
 
-### WithRootCommand vs WithRootCommandGroup
-As you have probably noticed, most of the examples start with ```CommandLineApplication.WithRootCommand<T>(...)``` or ```CommandLineApplication.WithRootCommandGroup(...)```. As previously mentioned, adding commands and groups creates a tree-like structure. With these method you simply choose if the root of this tree is a group or a command (i.e. what happens when the user runs ```dotnet <your-project-name>.dll```.
+### FromSingleCommand vs FromCommandGroup
+As you have probably noticed, most of the examples start with ```CommandLineApplication.FromSingleCommand<T>(...)``` or ```CommandLineApplication.FromCommandGroup(...)```. As previously mentioned, adding commands and groups creates a tree-like structure. With these method you simply choose if the root of this tree is a group or a command (i.e. what happens when the user runs ```dotnet <your-project-name>.dll```. Below is a diagram of the tree from the previous example:
+
+TBA: DIAGRAM
 
 ## Error handling
 
@@ -264,7 +263,7 @@ public class MyOptionsFactory : IOptionsFactory
 static void Main(string[] args)
 {
    CommandLineApplication
-      .WithRootCommand<IMyCommand>()
+      .FromSingleCommand<IMyCommand>()
       .WithOptionsFactory(new MyOptionsFactory())
       .WithCommandFactory(new MyCommandFactory())
       .WithParserFactory(new MyParserFactory())
@@ -283,7 +282,7 @@ static void Main(string[] args)
    services.AddTransient<IMyCommand, MyCommand>();
 
    CommandLineApplication
-       .WithRootCommand<IMyCommand>()
+       .FromSingleCommand<IMyCommand>()
        .WithDependencyInjection(services)
        .Run(args);
 }
@@ -298,9 +297,8 @@ By default the version command writes the name and the version of the executing 
 static void Main(string[] args)
 {
    CommandLineApplication
-      .WithRootCommand<MyCommand>(root => {
-         root.AddCommand<MyVersionCommand>("version");
-      })
+      .FromSingleCommand<MyCommand>()
+      .WithVersionCommand<MyVersionCommand>()
       .Run(args);
 }
 ```
@@ -329,7 +327,7 @@ public class MyCommand : ICommand<MyArgs>
 static void Main(string[] args)
 {
    CommandLineApplication
-      .WithRootCommandGroup(group => {
+      .FromCommandGroup(group => {
           group.WithDescription("This group contains a lot of commands");
           group.AddCommand<MyCommand>("cmd");
       })
@@ -344,7 +342,7 @@ As you can see in the previous example, the description is tightly tied to the c
 static void Main(string[] args)
 {
    CommandLineApplication
-      .WithRootCommandGroup(root => {
+      .FromCommandGroup(root => {
           root.WithHelp(MyHelpConstants.HelpText);
 
           root.AddCommand<MyCommand>("cmd1", cfg => 
